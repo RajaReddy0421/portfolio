@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raja Reddy — Graphic Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #E7C800;
+      --gold-dark: #c9ad00;
+      --black: #111111;
+      --white: #ffffff;
+      --cream: #fffce6;
+      --gray: #444444;
+      --light-gray: #f5f5f5;
+      --shadow: 0 6px 30px rgba(0,0,0,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(160deg, #fffce6 0%, #ffffff 60%);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(231,200,0,0.18);
+      padding: 0 40px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 998;
+    }
+
+    /* Centered nav */
+    header nav {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    header nav a {
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--gray);
+      padding: 7px 14px;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    header nav a:hover { color: var(--black); background: rgba(231,200,0,0.15); }
+
+    .btn-contact {
+      background: var(--gold);
+      color: var(--black) !important;
+      font-weight: 600 !important;
+      padding: 9px 22px !important;
+      border-radius: 7px !important;
+    }
+
+    .btn-contact:hover { background: var(--gold-dark) !important; color: var(--black) !important; }
+
+    /* Right side CTA button in header */
+    .header-cta a {
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 9px 22px;
+      border-radius: 7px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .header-cta a:hover { background: #333; }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 80px;
+      padding: 100px 60px 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text { max-width: 520px; }
+
+    .hero-text h1 {
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero-text h1 span { color: var(--gold-dark); }
+
+    .hero-text p {
+      line-height: 1.8;
+      color: var(--gray);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .hero-btns {
+      margin-top: 30px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 7px;
+      transition: background 0.2s, transform 0.15s;
+      font-size: 15px;
+    }
+
+    .btn-primary:hover { background: var(--gold-dark); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 7px;
+      transition: background 0.2s, transform 0.15s;
+      font-size: 15px;
+    }
+
+    .btn-secondary:hover { background: #333; transform: translateY(-1px); }
+
+    .hero-image img {
+      width: clamp(220px, 28vw, 380px);
+      border-radius: 24px;
+      display: block;
+    }
+
+    /* ─── SECTION WRAPPER ─── */
+    section { padding: 100px 60px; }
+
+    .section-title {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--gray);
+      max-width: 680px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: transparent; }
+
+    .about-card {
+      background: var(--white);
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 50px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .about-left { flex: 1.3; min-width: 280px; }
+    .about-right { flex: 1; min-width: 260px; background: #fffbe2; padding: 30px; border-radius: 16px; box-shadow: 0 3px 15px rgba(0,0,0,0.06); }
+
+    .about-left h2 { font-size: 30px; font-weight: 700; margin-bottom: 14px; }
+
+    .about-left p { line-height: 1.8; color: var(--gray); font-size: 15px; margin-bottom: 12px; }
+
+    .what-i-do { margin-top: 28px; }
+
+    .what-i-do h3 { font-size: 18px; margin-bottom: 12px; }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      background: #fff8cc;
+      border: 1px solid #e7c800;
+      color: #7a6500;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    .about-right h3 { font-size: 18px; margin-bottom: 12px; }
+
+    .about-right img { max-width: 100%; border-radius: 8px; margin-bottom: 14px; }
+
+    .about-right p { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+    /* ─── SERVICES ─── */
+    #services { background: #f9f8f0; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin-top: 36px;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 28px 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+      border-top: 4px solid var(--gold);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+
+    .service-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+
+    .service-card p { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+    .service-icon { font-size: 30px; margin-bottom: 14px; }
+
+    /* ─── PORTFOLIO ─── */
+    #portfolio { background: var(--white); }
+
+    .portfolio-category { margin-top: 40px; margin-bottom: 28px; }
+
+    .portfolio-category-label {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .portfolio-category-label::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(to right, #e7c800, transparent);
+      border-radius: 2px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .portfolio-item {
+      width: 100%;
+      height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.35s ease;
+      display: block;
+    }
+
+    .portfolio-item:hover img { transform: scale(1.06); }
+
+    /* ─── CONTACT ─── */
+    #contact { background: #f9f8f0; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      max-width: 900px;
+      margin-top: 36px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 13px 16px;
+      border-radius: 8px;
+      border: 1.5px solid #ddd;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--gold); }
+
+    .contact-form textarea { resize: vertical; min-height: 130px; }
+
+    .contact-form button {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      align-self: flex-start;
+    }
+
+    .contact-form button:hover { background: var(--gold-dark); transform: translateY(-1px); }
+
+    .contact-info h3 { font-size: 20px; font-weight: 600; margin-bottom: 16px; }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .contact-detail .icon {
+      width: 40px;
+      height: 40px;
+      background: var(--gold);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .contact-detail .text { font-size: 14px; color: var(--gray); line-height: 1.6; }
+    .contact-detail .text strong { display: block; color: var(--black); font-weight: 600; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--black);
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      header { padding: 0 20px; }
+      header nav { display: none; }
+      #home { padding: 100px 24px 60px; gap: 40px; justify-content: flex-start; }
+      section { padding: 70px 24px; }
+      .about-card { padding: 30px 20px; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+
+
+<!-- HEADER -->
+<header>
+
+  <!-- ✅ Centered Nav -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact" class="btn-contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero-text">
+    <h1>I'm <span>Raja Reddy,</span><br>Graphic Designer</h1>
+    <p>I turn ideas into powerful visuals. With 5 years of experience, 
+I've helped multiple brands across India stand out through logos, 
+social media creatives, motion graphics, branding, and marketing 
+designs-delivered clean, on time, every time.</p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-secondary">Hire Me</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="assets/my_photo_2.png" alt="Raja Reddy">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-card">
+    <!-- Left -->
+    <div class="about-left">
+      <h2>About Me</h2>
+      <p>I'm Raja Reddy, a Graphic Designer based in Tirupati, Andhra Pradesh 
+with 5 years of hands-on experience. I've worked with startups, 
+universities, showrooms, and growing businesses to create designs 
+that look professional and actually work for their brand.
+
+From a single logo to a full brand identity, from a social media post 
+to a complete marketing campaign — I handle it all with attention to 
+detail and a clear focus on quality. I understand deadlines, follow 
+brand guidelines, and always deliver work that my clients are proud to use.</p>
+      
+      <div class="what-i-do">
+        <h3>What I Do</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Graphic Design</span>
+          <span class="skill-tag">Motion Graphics</span>
+          <span class="skill-tag">Social Creatives</span>
+          <span class="skill-tag">Branding & Identity</span>
+          <span class="skill-tag">Ad Creatives</span>
+          <span class="skill-tag">Posters & Thumbnails</span>
+          <span class="skill-tag">Reels & Video Editing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="about-right">
+      <h3>Tools I Use</h3>
+      <img src="assets/all_logos.png" alt="Design Tools">
+
+      <h3 style="margin-top: 24px;">Experience</h3>
+      <img src="assets/Company_logos.png" alt="Companies Worked With">
+      <p style="margin-top: 12px;">Worked with multiple brands, startups, and agencies creating designs that drive engagement and brand recognition.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <h2 class="section-title">Services</h2>
+  <p class="section-subtitle">Professional design services tailored to your business needs.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <h3>Branding & Logo Design</h3>
+      <p>Unique and impactful logos, brand color palettes, typography, and complete visual identity systems.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Social Media Design</h3>
+      <p>Posts, ads, reels thumbnails, banners, and daily creatives for all platforms.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎬</div>
+      <h3>Motion Graphics</h3>
+      <p>Animated videos, logo animations, product animations, and engaging visual storytelling.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📢</div>
+      <h3>Marketing Creatives</h3>
+      <p>Ad banners, posters, and digital campaign graphics that convert and communicate.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🖨️</div>
+      <h3>Print Design</h3>
+      <p>Flyers, brochures, business cards, packaging, menus, and all print collateral.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <h2 class="section-title">Portfolio</h2>
+  <p class="section-subtitle">Selected works — showcasing a range of branding, social media, and creative projects.</p>
+
+  <div class="portfolio-category">
+    <div class="portfolio-category-label">Logos</div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item"><img src="Works/Social Media/P_2.jpg" alt="Portfolio 1"></div>
+      <div class="portfolio-item"><img src="assets/p2.jpg" alt="Portfolio 2"></div>
+      <div class="portfolio-item"><img src="assets/p3.jpg" alt="Portfolio 3"></div>
+      <div class="portfolio-item"><img src="assets/p4.jpg" alt="Portfolio 4"></div>
+      <div class="portfolio-item"><img src="assets/p5.jpg" alt="Portfolio 5"></div>
+      <div class="portfolio-item"><img src="assets/p6.jpg" alt="Portfolio 6"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title">Let's Work Together!</h2>
+  <p class="section-subtitle">Need professional branding, graphic design, social media creatives, or marketing visuals? Feel free to reach out — I'm always open to freelance work, full-time roles, and creative collaborations.</p>
+
+  <div class="contact-grid">
+    <!-- Form -->
+    <form
+      class="contact-form"
+      action="https://api.web3forms.com/submit"
+      method="POST">
+
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_autoresponse" value="Thank you for contacting me! I will reply soon.">
+
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="text" name="project" placeholder="Project Type (Branding, Social Media, etc.)" required>
+      <textarea name="message" placeholder="Tell me about your project..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <!-- Info -->
+    <div class="contact-info">
+      <h3>Contact Details</h3>
+
+      <div class="contact-detail">
+        <div class="icon">📞</div>
+        <div class="text">
+          <strong>Phone</strong>
+          +91 9059338561
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="icon">✉️</div>
+        <div class="text">
+          <strong>Email</strong>
+          rajareddy1622@gmail.com
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="icon">📍</div>
+        <div class="text">
+          <strong>Location</strong>
+          Tirupati, Andhra Pradesh, India — 517501
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 <span>Raja Reddy | Graphic Designer</span> — All Rights Reserved.
+</footer>
+
+<script>
+  // Hide intro after animation
+  setTimeout(() => {
+    const intro = document.getElementById("logoIntro");
+    if (intro) intro.style.display = "none";
+  }, 4500);
+</script>
+
+</body>
+</html>
